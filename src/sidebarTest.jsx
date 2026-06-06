@@ -3,7 +3,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { db } from "./firebase";
 
 
-export default function SideBar() {
+export default function SideBar({ isOpen, onClose }) {
   const [weekOnRest, setWeekOnRest] = useState([]);
   const [dlOngoing, setDlOngoing] = useState([]);
   const [weekONRush, setWeekONRush] = useState([]);
@@ -79,13 +79,26 @@ export default function SideBar() {
 
 
   return (
-    <aside className="w-72 md:w-80 lg:w-72 h-screen bg-gradient-to-b from-slate-50 to-white border-r border-gray-200 shadow-lg overflow-auto">
-      <div className="sticky top-0 bg-gradient-to-r from-blue-500 to-blue-600 z-10 p-6 shadow-md">
-        <h1 className="text-2xl font-bold text-white">Quick Status</h1>
-        <p className="text-sm text-blue-100 mt-1">Overview of all batches</p>
-      </div>
+    <aside className={`fixed top-0 left-0 h-full z-30 lg:static lg:translate-x-0 lg:z-auto w-72 bg-white border-r border-gray-200 shadow-sm flex flex-col overflow-hidden transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+     <div className="sticky top-0 bg-white z-10 p-4 border-b border-gray-100 flex items-center justify-between">
+  <div>
+    <h1 className="text-xl font-semibold">Quick Status</h1>
+    <p className="text-sm text-gray-500">Overview of all batches</p>
+  </div>
+  <button
+    onClick={onClose}
+    className="lg:hidden p-1.5 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+    aria-label="Close sidebar"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+</div>
 
-      <div className="p-5 space-y-5">
+
+
+<div className="flex-1 overflow-y-auto p-4 space-y-4">
         <section className="bg-white p-4 rounded-xl border border-blue-100 shadow-sm hover:shadow-md transition-shadow duration-300">
           <div className="flex items-center justify-between mb-3">
             <div>

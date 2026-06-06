@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react'
 import LoadingScreen from './LoadingScreen';
 
 
-export default function App() {
+export default function App({ onMenuClick }) {
 
 
   // fetch data from firestore
@@ -60,15 +60,26 @@ export default function App() {
 
   return (
     <>
-      <div className="flex-1 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 overflow-auto"  >
+      <div className="flex-1 min-w-0 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 overflow-auto">
 
 
 
         <div className='max-w-7xl mx-auto p-6 space-y-6' >
-          <div className='bg-gradient-to-r from-blue-600 to-indigo-600 p-8'>
-            <h1 className='text-4xl font-bold text-white'>Batch Analysis</h1>
-            <p className='mt-2 text-blue-100'>Welcome to the batch analysis dashboard. Here you can get information about each batch's progress and status.</p>
-          </div>
+         <div className='bg-gradient-to-r from-blue-600 to-indigo-600 p-8 flex items-center gap-4'>
+  <button
+    onClick={onMenuClick}
+    className="lg:hidden flex-shrink-0 text-white p-1.5 rounded-md hover:bg-white/20 transition-colors"
+    aria-label="Open sidebar"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+  <div>
+    <h1 className='text-4xl font-bold text-white'>Batch Analysis</h1>
+    <p className='mt-2 text-blue-100'>Welcome to the batch analysis dashboard. Here you can get information about each batch's progress and status.</p>
+  </div>
+</div>
 
 
 
